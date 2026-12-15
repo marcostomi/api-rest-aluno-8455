@@ -1,0 +1,12 @@
+.git
+.github
+.env
+__pycache__
+*.pyc
+.pytest_cache
+venv
+.venv
+test_app.py
+evidencia*
+Dockerfile
+.dockerignore
