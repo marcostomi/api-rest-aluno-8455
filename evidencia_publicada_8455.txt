@@ -1,0 +1,238 @@
+=== ENDPOINT PUBLICADO (Render, imagem ghcr.io/marcostomi/minha-app-cloud:8455-v1.0) ===
+
+=== curl -v GET https://minha-app-cloud-8455-v1-0.onrender.com/health (200) ===
+* Host minha-app-cloud-8455-v1-0.onrender.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 216.24.57.16, 216.24.57.18
+*   Trying 216.24.57.16:443...
+* Connected to minha-app-cloud-8455-v1-0.onrender.com (216.24.57.16) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /etc/ssl/certs/ca-certificates.crt
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [2511 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: CN=onrender.com
+*  start date: Nov 19 21:53:13 2026 GMT
+*  expire date: Feb 17 22:53:10 2027 GMT
+*  subjectAltName: host "minha-app-cloud-8455-v1-0.onrender.com" matched cert's "*.onrender.com"
+*  issuer: C=US; O=Google Trust Services; CN=WE1
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+*   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+} [5 bytes data]
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://minha-app-cloud-8455-v1-0.onrender.com/health
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: minha-app-cloud-8455-v1-0.onrender.com]
+* [HTTP/2] [1] [:path: /health]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /health HTTP/2
+> Host: minha-app-cloud-8455-v1-0.onrender.com
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/2 200 
+< date: Wed, 23 Dec 2026 20:26:49 GMT
+< content-type: application/json
+< rndr-id: 7abd5a69-b084-4461
+< server: cloudflare
+< vary: Accept-Encoding
+< x-aluno-id: aluno-8455
+< x-render-origin-server: gunicorn
+< cf-cache-status: DYNAMIC
+< cf-ray: a6ea1a779bf8e4ee-ATL
+< alt-svc: h3=":443"; ma=86400
+< 
+{ [69 bytes data]
+* Connection #0 to host minha-app-cloud-8455-v1-0.onrender.com left intact
+{"aluno":"aluno-8455","service":"api-rest-aluno-8455","status":"ok"}
+
+
+=== curl -v PUT https://minha-app-cloud-8455-v1-0.onrender.com/devices/dev-8455 sem nome (400) ===
+* Host minha-app-cloud-8455-v1-0.onrender.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 216.24.57.16, 216.24.57.18
+*   Trying 216.24.57.16:443...
+* Connected to minha-app-cloud-8455-v1-0.onrender.com (216.24.57.16) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /etc/ssl/certs/ca-certificates.crt
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [2511 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [80 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: CN=onrender.com
+*  start date: Nov 19 21:53:13 2026 GMT
+*  expire date: Feb 17 22:53:10 2027 GMT
+*  subjectAltName: host "minha-app-cloud-8455-v1-0.onrender.com" matched cert's "*.onrender.com"
+*  issuer: C=US; O=Google Trust Services; CN=WE1
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+*   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+} [5 bytes data]
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://minha-app-cloud-8455-v1-0.onrender.com/devices/dev-8455
+* [HTTP/2] [1] [:method: PUT]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: minha-app-cloud-8455-v1-0.onrender.com]
+* [HTTP/2] [1] [:path: /devices/dev-8455]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+* [HTTP/2] [1] [content-type: application/json]
+* [HTTP/2] [1] [content-length: 16]
+} [5 bytes data]
+> PUT /devices/dev-8455 HTTP/2
+> Host: minha-app-cloud-8455-v1-0.onrender.com
+> User-Agent: curl/8.5.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 16
+> 
+} [16 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/2 400 
+< date: Wed, 23 Dec 2026 20:26:49 GMT
+< content-type: application/json
+< rndr-id: a6e1c869-02b9-423f
+< server: cloudflare
+< vary: Accept-Encoding
+< x-aluno-id: aluno-8455
+< x-render-origin-server: gunicorn
+< cf-cache-status: DYNAMIC
+< cf-ray: a6ea1a78e902b073-ATL
+< alt-svc: h3=":443"; ma=86400
+< 
+{ [97 bytes data]
+* Connection #0 to host minha-app-cloud-8455-v1-0.onrender.com left intact
+{"aluno":"aluno-8455","device_id":"dev-8455","erro":"Campo obrigatorio 'nome' ausente ou vazio"}
+
+
+=== curl -v GET https://minha-app-cloud-8455-v1-0.onrender.com/resumo (200) ===
+* Host minha-app-cloud-8455-v1-0.onrender.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 216.24.57.16, 216.24.57.18
+*   Trying 216.24.57.16:443...
+* Connected to minha-app-cloud-8455-v1-0.onrender.com (216.24.57.16) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /etc/ssl/certs/ca-certificates.crt
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [2511 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [78 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: CN=onrender.com
+*  start date: Nov 19 21:53:13 2026 GMT
+*  expire date: Feb 17 22:53:10 2027 GMT
+*  subjectAltName: host "minha-app-cloud-8455-v1-0.onrender.com" matched cert's "*.onrender.com"
+*  issuer: C=US; O=Google Trust Services; CN=WE1
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA384
+*   Certificate level 2: Public key type EC/secp384r1 (384/192 Bits/secBits), signed using ecdsa-with-SHA384
+} [5 bytes data]
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://minha-app-cloud-8455-v1-0.onrender.com/resumo
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: minha-app-cloud-8455-v1-0.onrender.com]
+* [HTTP/2] [1] [:path: /resumo]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /resumo HTTP/2
+> Host: minha-app-cloud-8455-v1-0.onrender.com
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [230 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/2 200 
+< date: Wed, 23 Dec 2026 20:26:49 GMT
+< content-type: application/json
+< rndr-id: 818d8db5-454a-415d
+< server: cloudflare
+< vary: Accept-Encoding
+< x-aluno-id: aluno-8455
+< x-render-origin-server: gunicorn
+< cf-cache-status: DYNAMIC
+< cf-ray: a6ea1a7a4eeffe52-ATL
+< alt-svc: h3=":443"; ma=86400
+< 
+{ [407 bytes data]
+* Connection #0 to host minha-app-cloud-8455-v1-0.onrender.com left intact
+{"alertas_temp_acima_38c":1,"aluno":"aluno-8455","device_id":"sensor-8455","dlq":[{"event_id":"60edac8a-ef24-4806-ad46-ae617dbbf72e","motivo":"temperatura_c invalida (ERRO_SENSOR)"}],"duplicados_ignorados":1,"enviados_dlq":1,"eventos_processados_unicos":5,"gerado_em":"2026-12-23T20:06:00.266493+00:00","mensagens_recebidas":7,"temperatura_max_c":41.92,"temperatura_media_c":31.64,"umidade_media_pct":54.2}
