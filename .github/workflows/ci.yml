@@ -1,8 +1,8 @@
-name: CI Lab 2 - aluno-8455
+name: CI Projeto Final - aluno-8455
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "feature/**" ]
   pull_request:
     branches: [ "main" ]
 
@@ -16,6 +16,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar dependencias
-        run: pip install flask pytest
+        run: pip install -r requirements.txt pytest
       - name: Executar testes automatizados
         run: pytest -v

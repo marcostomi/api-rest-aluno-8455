@@ -1,0 +1,19 @@
+{
+  "aluno": "aluno-8455",
+  "device_id": "sensor-8455",
+  "mensagens_recebidas": 7,
+  "eventos_processados_unicos": 5,
+  "duplicados_ignorados": 1,
+  "enviados_dlq": 1,
+  "temperatura_media_c": 31.64,
+  "temperatura_max_c": 41.92,
+  "umidade_media_pct": 54.2,
+  "alertas_temp_acima_38c": 1,
+  "dlq": [
+    {
+      "event_id": "60edac8a-ef24-4806-ad46-ae617dbbf72e",
+      "motivo": "temperatura_c invalida (ERRO_SENSOR)"
+    }
+  ],
+  "gerado_em": "2026-12-23T20:06:00.266493+00:00"
+}

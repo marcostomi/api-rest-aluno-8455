@@ -1,0 +1,49 @@
+=== TESTE 1: GET /health (aluno-8455) ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:5000...
+* Connected to 127.0.0.1 (127.0.0.1) port 5000
+> GET /health HTTP/1.1
+> Host: 127.0.0.1:5000
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Server: Werkzeug/3.1.9 Python/3.12.3
+< Date: Sat, 12 Dec 2026 18:56:19 GMT
+< Content-Type: application/json
+< Content-Length: 69
+< X-Aluno-ID: aluno-8455
+< Connection: close
+< 
+{ [69 bytes data]
+100    69  100    69    0     0  27197      0 --:--:-- --:--:-- --:--:-- 34500
+* Closing connection
+{"aluno":"aluno-8455","service":"api-rest-aluno-8455","status":"ok"}
+
+
+=== TESTE 2: PUT invalido sem campo nome (aluno-8455) ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:5000...
+* Connected to 127.0.0.1 (127.0.0.1) port 5000
+> PUT /devices/dev-8455 HTTP/1.1
+> Host: 127.0.0.1:5000
+> User-Agent: curl/8.5.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 19
+> 
+} [19 bytes data]
+< HTTP/1.1 400 BAD REQUEST
+< Server: Werkzeug/3.1.9 Python/3.12.3
+< Date: Sat, 12 Dec 2026 18:56:19 GMT
+< Content-Type: application/json
+< Content-Length: 97
+< X-Aluno-ID: aluno-8455
+< Connection: close
+< 
+{ [97 bytes data]
+100   116  100    97  100    19  37802   7404 --:--:-- --:--:-- --:--:-- 58000
+* Closing connection
+{"aluno":"aluno-8455","device_id":"dev-8455","erro":"Campo obrigatorio 'nome' ausente ou vazio"}

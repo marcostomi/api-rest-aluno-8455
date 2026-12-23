@@ -1,0 +1,140 @@
+=== git branch (aluno-8455) ===
+* feature/projeto-final-8455
+  main
+
+=== docker compose ps ===
+NAME       IMAGE                     COMMAND                  SERVICE    CREATED         STATUS         PORTS
+api-8455   minha-app-cloud:8455-v2   "/bin/sh -c 'exec gu…"   api-8455   4 seconds ago   Up 4 seconds   0.0.0.0:8080->8080/tcp
+
+=== docker images minha-app-cloud ===
+IMAGE                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+minha-app-cloud:8455-v2   df5d55a9f7ce        188MB         45.6MB   U    
+
+=== docker history minha-app-cloud:8455-v2 ===
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+df5d55a9f7ce   6 seconds ago    CMD ["/bin/sh" "-c" "exec gunicorn --bind 0.…   0B        buildkit.dockerfile.v0
+<missing>      6 seconds ago    EXPOSE 8080/tcp                                 0B        buildkit.dockerfile.v0
+<missing>      6 seconds ago    USER appuser                                    0B        buildkit.dockerfile.v0
+<missing>      6 seconds ago    RUN /bin/sh -c useradd --create-home --uid 1…   69.6kB    buildkit.dockerfile.v0
+<missing>      7 seconds ago    COPY app.py resumo_8455.json ./ # buildkit      16.4kB    buildkit.dockerfile.v0
+<missing>      7 seconds ago    RUN /bin/sh -c pip install --no-cache-dir -r…   8.17MB    buildkit.dockerfile.v0
+<missing>      11 seconds ago   COPY requirements.txt . # buildkit              12.3kB    buildkit.dockerfile.v0
+<missing>      11 seconds ago   WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      11 seconds ago   ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFER…   0B        buildkit.dockerfile.v0
+<missing>      4 days ago       CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c set -eux;   savedAptMark="$(a…   41.4MB    buildkit.dockerfile.v0
+<missing>      4 days ago       ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a…   0B        buildkit.dockerfile.v0
+<missing>      4 days ago       ENV PYTHON_VERSION=3.12.16                      0B        buildkit.dockerfile.v0
+<missing>      4 days ago       ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c set -eux;  apt-get update;  a…   4.79MB    buildkit.dockerfile.v0
+<missing>      4 days ago       ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      4 days ago       ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      5 days ago       # debian.sh --arch 'amd64' out/ 'trixie' '@1…   88MB      debuerreotype 0.18
+
+=== docker exec api-8455 whoami ===
+appuser
+
+=== docker exec api-8455 id ===
+uid=1001(appuser) gid=1001(appuser) groups=1001(appuser)
+
+=== curl -v GET /health (200) ===
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+*   Trying [::1]:8080...
+* Immediate connect fail for ::1: Cannot assign requested address
+*   Trying 127.0.0.1:8080...
+* Connected to localhost (127.0.0.1) port 8080
+> GET /health HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Server: gunicorn
+< Date: Wed, 23 Dec 2026 20:07:55 GMT
+< Connection: close
+< Content-Type: application/json
+< Content-Length: 69
+< X-Aluno-ID: aluno-8455
+< 
+{ [69 bytes data]
+* Closing connection
+{"aluno":"aluno-8455","service":"api-rest-aluno-8455","status":"ok"}
+
+
+=== curl -v PUT /devices/dev-8455 sem nome (400) ===
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+*   Trying [::1]:8080...
+* Immediate connect fail for ::1: Cannot assign requested address
+*   Trying 127.0.0.1:8080...
+* Connected to localhost (127.0.0.1) port 8080
+> PUT /devices/dev-8455 HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 16
+> 
+} [16 bytes data]
+< HTTP/1.1 400 BAD REQUEST
+< Server: gunicorn
+< Date: Wed, 23 Dec 2026 20:07:55 GMT
+< Connection: close
+< Content-Type: application/json
+< Content-Length: 97
+< X-Aluno-ID: aluno-8455
+< 
+{ [97 bytes data]
+* Closing connection
+{"aluno":"aluno-8455","device_id":"dev-8455","erro":"Campo obrigatorio 'nome' ausente ou vazio"}
+
+
+=== curl -v GET /resumo (200) ===
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+*   Trying [::1]:8080...
+* Immediate connect fail for ::1: Cannot assign requested address
+*   Trying 127.0.0.1:8080...
+* Connected to localhost (127.0.0.1) port 8080
+> GET /resumo HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Server: gunicorn
+< Date: Wed, 23 Dec 2026 20:07:55 GMT
+< Connection: close
+< Content-Type: application/json
+< Content-Length: 407
+< X-Aluno-ID: aluno-8455
+< 
+{ [407 bytes data]
+* Closing connection
+{"alertas_temp_acima_38c":1,"aluno":"aluno-8455","device_id":"sensor-8455","dlq":[{"event_id":"60edac8a-ef24-4806-ad46-ae617dbbf72e","motivo":"temperatura_c invalida (ERRO_SENSOR)"}],"duplicados_ignorados":1,"enviados_dlq":1,"eventos_processados_unicos":5,"gerado_em":"2026-12-23T20:06:00.266493+00:00","mensagens_recebidas":7,"temperatura_max_c":41.92,"temperatura_media_c":31.64,"umidade_media_pct":54.2}
+
+
+=== LOG DO PIPELINE ===
+2026-12-23T20:06:00.265683+00:00 [INGESTAO] publicado event_id=1070ca5f-eda0-4c48-b0ae-dfa6396dab5e payload={"event_id": "1070ca5f-eda0-4c48-b0ae-dfa6396dab5e", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:57.764110+00:00", "temperatura_c": 29.03, "umidade_pct": 43.5}
+2026-12-23T20:06:00.265749+00:00 [INGESTAO] publicado event_id=4b170f27-7a53-4855-a365-139a2cc67699 payload={"event_id": "4b170f27-7a53-4855-a365-139a2cc67699", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:58.264410+00:00", "temperatura_c": 32.72, "umidade_pct": 67.0}
+2026-12-23T20:06:00.265772+00:00 [INGESTAO] publicado event_id=4b170f27-7a53-4855-a365-139a2cc67699 payload={"event_id": "4b170f27-7a53-4855-a365-139a2cc67699", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:58.264410+00:00", "temperatura_c": 32.72, "umidade_pct": 67.0}
+2026-12-23T20:06:00.265791+00:00 [INGESTAO] publicado event_id=2bbabb75-fd7c-4205-a5dd-0c56de2e5f76 payload={"event_id": "2bbabb75-fd7c-4205-a5dd-0c56de2e5f76", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:58.764745+00:00", "temperatura_c": 19.42, "umidade_pct": 42.5}
+2026-12-23T20:06:00.265808+00:00 [INGESTAO] publicado event_id=d59a8809-fc47-4e48-bc97-27ef08b671a9 payload={"event_id": "d59a8809-fc47-4e48-bc97-27ef08b671a9", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:59.265025+00:00", "temperatura_c": 35.09, "umidade_pct": 60.9}
+2026-12-23T20:06:00.265901+00:00 [INGESTAO] publicado event_id=60edac8a-ef24-4806-ad46-ae617dbbf72e payload={"event_id": "60edac8a-ef24-4806-ad46-ae617dbbf72e", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:06:00.265579+00:00", "temperatura_c": "ERRO_SENSOR", "umidade_pct": 150}
+2026-12-23T20:06:00.265970+00:00 [INGESTAO] publicado event_id=30ba18dd-f282-41d4-a418-17038e2c4151 payload={"event_id": "30ba18dd-f282-41d4-a418-17038e2c4151", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:59.765302+00:00", "temperatura_c": 41.92, "umidade_pct": 57.0}
+2026-12-23T20:06:00.265989+00:00 [INGESTAO] total publicado na fila: 7 mensagens
+2026-12-23T20:06:00.266113+00:00 [PROCESSAMENTO] OK event_id=1070ca5f-eda0-4c48-b0ae-dfa6396dab5e temp=29.03 umid=43.5 -> ACK
+2026-12-23T20:06:00.266175+00:00 [PROCESSAMENTO] OK event_id=4b170f27-7a53-4855-a365-139a2cc67699 temp=32.72 umid=67.0 -> ACK
+2026-12-23T20:06:00.266221+00:00 [PROCESSAMENTO] DUPLICADO ignorado event_id=4b170f27-7a53-4855-a365-139a2cc67699 -> ACK (contagem inalterada)
+2026-12-23T20:06:00.266272+00:00 [PROCESSAMENTO] OK event_id=2bbabb75-fd7c-4205-a5dd-0c56de2e5f76 temp=19.42 umid=42.5 -> ACK
+2026-12-23T20:06:00.266312+00:00 [PROCESSAMENTO] OK event_id=d59a8809-fc47-4e48-bc97-27ef08b671a9 temp=35.09 umid=60.9 -> ACK
+2026-12-23T20:06:00.266351+00:00 [PROCESSAMENTO] FALHA tentativa 1/2 event_id=60edac8a-ef24-4806-ad46-ae617dbbf72e: temperatura_c invalida (ERRO_SENSOR) -> NACK
+2026-12-23T20:06:00.266370+00:00 [PROCESSAMENTO] FALHA tentativa 2/2 event_id=60edac8a-ef24-4806-ad46-ae617dbbf72e: temperatura_c invalida (ERRO_SENSOR) -> NACK
+2026-12-23T20:06:00.266383+00:00 [DLQ] event_id=60edac8a-ef24-4806-ad46-ae617dbbf72e isolado na Dead-Letter Queue
+2026-12-23T20:06:00.266423+00:00 [PROCESSAMENTO] OK event_id=30ba18dd-f282-41d4-a418-17038e2c4151 temp=41.92 umid=57.0 -> ACK
+2026-12-23T20:06:00.266855+00:00 [RESUMO] {"aluno": "aluno-8455", "device_id": "sensor-8455", "mensagens_recebidas": 7, "eventos_processados_unicos": 5, "duplicados_ignorados": 1, "enviados_dlq": 1, "temperatura_media_c": 31.64, "temperatura_max_c": 41.92, "umidade_media_pct": 54.2, "alertas_temp_acima_38c": 1, "dlq": [{"event_id": "60edac8a-ef24-4806-ad46-ae617dbbf72e", "motivo": "temperatura_c invalida (ERRO_SENSOR)"}], "gerado_em": "2026-12-23T20:06:00.266493+00:00"}
