@@ -1,0 +1,18 @@
+2026-12-23T20:06:00.265683+00:00 [INGESTAO] publicado event_id=1070ca5f-eda0-4c48-b0ae-dfa6396dab5e payload={"event_id": "1070ca5f-eda0-4c48-b0ae-dfa6396dab5e", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:57.764110+00:00", "temperatura_c": 29.03, "umidade_pct": 43.5}
+2026-12-23T20:06:00.265749+00:00 [INGESTAO] publicado event_id=4b170f27-7a53-4855-a365-139a2cc67699 payload={"event_id": "4b170f27-7a53-4855-a365-139a2cc67699", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:58.264410+00:00", "temperatura_c": 32.72, "umidade_pct": 67.0}
+2026-12-23T20:06:00.265772+00:00 [INGESTAO] publicado event_id=4b170f27-7a53-4855-a365-139a2cc67699 payload={"event_id": "4b170f27-7a53-4855-a365-139a2cc67699", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:58.264410+00:00", "temperatura_c": 32.72, "umidade_pct": 67.0}
+2026-12-23T20:06:00.265791+00:00 [INGESTAO] publicado event_id=2bbabb75-fd7c-4205-a5dd-0c56de2e5f76 payload={"event_id": "2bbabb75-fd7c-4205-a5dd-0c56de2e5f76", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:58.764745+00:00", "temperatura_c": 19.42, "umidade_pct": 42.5}
+2026-12-23T20:06:00.265808+00:00 [INGESTAO] publicado event_id=d59a8809-fc47-4e48-bc97-27ef08b671a9 payload={"event_id": "d59a8809-fc47-4e48-bc97-27ef08b671a9", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:59.265025+00:00", "temperatura_c": 35.09, "umidade_pct": 60.9}
+2026-12-23T20:06:00.265901+00:00 [INGESTAO] publicado event_id=60edac8a-ef24-4806-ad46-ae617dbbf72e payload={"event_id": "60edac8a-ef24-4806-ad46-ae617dbbf72e", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:06:00.265579+00:00", "temperatura_c": "ERRO_SENSOR", "umidade_pct": 150}
+2026-12-23T20:06:00.265970+00:00 [INGESTAO] publicado event_id=30ba18dd-f282-41d4-a418-17038e2c4151 payload={"event_id": "30ba18dd-f282-41d4-a418-17038e2c4151", "device_id": "sensor-8455", "timestamp": "2026-12-23T20:05:59.765302+00:00", "temperatura_c": 41.92, "umidade_pct": 57.0}
+2026-12-23T20:06:00.265989+00:00 [INGESTAO] total publicado na fila: 7 mensagens
+2026-12-23T20:06:00.266113+00:00 [PROCESSAMENTO] OK event_id=1070ca5f-eda0-4c48-b0ae-dfa6396dab5e temp=29.03 umid=43.5 -> ACK
+2026-12-23T20:06:00.266175+00:00 [PROCESSAMENTO] OK event_id=4b170f27-7a53-4855-a365-139a2cc67699 temp=32.72 umid=67.0 -> ACK
+2026-12-23T20:06:00.266221+00:00 [PROCESSAMENTO] DUPLICADO ignorado event_id=4b170f27-7a53-4855-a365-139a2cc67699 -> ACK (contagem inalterada)
+2026-12-23T20:06:00.266272+00:00 [PROCESSAMENTO] OK event_id=2bbabb75-fd7c-4205-a5dd-0c56de2e5f76 temp=19.42 umid=42.5 -> ACK
+2026-12-23T20:06:00.266312+00:00 [PROCESSAMENTO] OK event_id=d59a8809-fc47-4e48-bc97-27ef08b671a9 temp=35.09 umid=60.9 -> ACK
+2026-12-23T20:06:00.266351+00:00 [PROCESSAMENTO] FALHA tentativa 1/2 event_id=60edac8a-ef24-4806-ad46-ae617dbbf72e: temperatura_c invalida (ERRO_SENSOR) -> NACK
+2026-12-23T20:06:00.266370+00:00 [PROCESSAMENTO] FALHA tentativa 2/2 event_id=60edac8a-ef24-4806-ad46-ae617dbbf72e: temperatura_c invalida (ERRO_SENSOR) -> NACK
+2026-12-23T20:06:00.266383+00:00 [DLQ] event_id=60edac8a-ef24-4806-ad46-ae617dbbf72e isolado na Dead-Letter Queue
+2026-12-23T20:06:00.266423+00:00 [PROCESSAMENTO] OK event_id=30ba18dd-f282-41d4-a418-17038e2c4151 temp=41.92 umid=57.0 -> ACK
+2026-12-23T20:06:00.266855+00:00 [RESUMO] {"aluno": "aluno-8455", "device_id": "sensor-8455", "mensagens_recebidas": 7, "eventos_processados_unicos": 5, "duplicados_ignorados": 1, "enviados_dlq": 1, "temperatura_media_c": 31.64, "temperatura_max_c": 41.92, "umidade_media_pct": 54.2, "alertas_temp_acima_38c": 1, "dlq": [{"event_id": "60edac8a-ef24-4806-ad46-ae617dbbf72e", "motivo": "temperatura_c invalida (ERRO_SENSOR)"}], "gerado_em": "2026-12-23T20:06:00.266493+00:00"}
